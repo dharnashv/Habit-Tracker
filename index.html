@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habitly</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></svg>
+          </span>
+          <span>Habitly</span>
+        </div>
+        <button class="avatar" type="button" aria-label="Profile">A</button>
+      </header>
+
+      <main>
+        <section class="welcome">
+          <div>
+            <p class="eyebrow" id="todayLabel"></p>
+            <h1>Good morning, Alex</h1>
+          </div>
+          <button class="add-button" id="openAddButton" type="button">
+            <span aria-hidden="true">+</span> Add habit
+          </button>
+        </section>
+
+        <section class="summary-grid" aria-label="Habit summary">
+          <article class="summary-card">
+            <div>
+              <p>Today's progress</p>
+              <strong id="progressValue">0 / 0</strong>
+              <span id="progressCaption">0 habits completed</span>
+            </div>
+            <div class="progress-ring" id="progressRing" style="--progress: 0deg">
+              <span id="progressPercent">0%</span>
+            </div>
+          </article>
+          <article class="summary-card streak-card">
+            <div class="summary-icon" aria-hidden="true">&#128293;</div>
+            <div>
+              <p>Best streak</p>
+              <strong id="bestStreak">0 days</strong>
+              <span>Keep it going!</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="habits-section">
+          <div class="section-heading">
+            <h2>Today's habits</h2>
+            <span id="habitCount">0 habits</span>
+          </div>
+          <div class="habit-list" id="habitList"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="habitDialog">
+      <form id="habitForm" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">New routine</p>
+            <h2>Add a habit</h2>
+          </div>
+          <button class="close-button" id="closeDialogButton" type="button" aria-label="Close">&times;</button>
+        </div>
+
+        <label for="habitName">Habit name</label>
+        <input id="habitName" name="name" maxlength="50" placeholder="e.g. Drink water" autocomplete="off" />
+        <p class="field-error" id="nameError" role="alert"></p>
+
+        <label for="dailyTarget">Daily target</label>
+        <input id="dailyTarget" name="target" type="number" min="1" max="999" value="1" />
+
+        <fieldset>
+          <legend>Colour</legend>
+          <div class="color-options" id="colorOptions"></div>
+        </fieldset>
+
+        <div class="dialog-actions">
+          <button class="cancel-button" id="cancelButton" type="button">Cancel</button>
+          <button class="save-button" type="submit">Add habit</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
